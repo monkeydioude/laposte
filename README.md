@@ -26,6 +26,9 @@ CONFIG_PATHS=/srv/sb_back/config.yml,/srv/kabane/laposte/config.yml
 - `from: "Kabane <hello@kabane.io>"` at the top of a config sets the sender of its events; the SMTP account must be allowed to send as it.
 - Heyo routes by event name only: an event name must be declared in one config file only (boot fails otherwise). Prefix a product's events, e.g. `kabane.welcome`.
 
+## When Heyo stops
+Laposte finishes the emails it is sending (10 s at most), then exits with code 1: run it with a restart policy (e.g. Docker's `restart: always`), so that it comes back and subscribes again.
+
 ## With the broker explorer (make dexplorer), send a message to your broker (event: `new.user`) with JSON payload:
 ```json
 @new.user {"email":"email@email.com","firstname":"Syuzi","lastname":"Dourish"}
